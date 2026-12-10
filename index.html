@@ -205,6 +205,10 @@ body{font-family:"SF Pro Display","SF Pro Text","SF Pro",-apple-system,BlinkMacS
 #switch{display:none!important}
 /* nút Tools: đè lên tất cả, nền đặc 100% */
 #screen-B .layer.tools{z-index:1000!important}
+/* comment: nút + bị chìm vào nền */
+#screen-B .canvas>.e[style*="border-radius:32px"][style*="background:linear-gradient(#1f4a5e"],
+#screen-B .canvas>.e[style*="border-radius:32px"][style*="background:linear-gradient(#183d4d"],
+#screen-B .canvas>.e[style*="border-radius:999px"][style*="background:linear-gradient(#1f4a5e"]{background:#2e7491!important;box-shadow:0 0 0 1px rgba(255,255,255,.28),0 2px 6px rgba(0,0,0,.35)}
 #screen-B .layer.tools .e{opacity:1!important}
 /* kẻ chia dòng / chia cột: làm mờ */
 #screen-B .canvas>.e[style*="border-width:0px 0px 1px 0px"],
@@ -2066,6 +2070,17 @@ body{font-family:"SF Pro Display","SF Pro Text","SF Pro",-apple-system,BlinkMacS
     var b=e.style.background;if(!b)return;
     e.style.background=b.replace(/rgba\((\d+),\s*(\d+),\s*(\d+),\s*[\d.]+\)/g,'rgb($1, $2, $3)').replace(/#([0-9a-fA-F]{6})[0-9a-fA-F]{2}\b/g,'#$1');
   });
+  // comment: căn giữa icon và text trong chip Take off / Destination Alternate
+  function centerChip(bg){var ic=bg.nextElementSibling,tx=ic&&ic.nextElementSibling;
+    if(!ic||!tx||!ic.classList.contains('s')||!tx.classList.contains('t'))return;
+    var ti=tx.querySelector('.ti');if(!ti)return;
+    var L=n(bg.style.left),T=n(bg.style.top),W=n(bg.style.width),H=n(bg.style.height);
+    var tw=ti.offsetWidth,gap=6,iw=16,total=iw+gap+tw,x=L+(W-total)/2;
+    ic.style.left=x+'px';ic.style.top=(T+(H-iw)/2)+'px';
+    tx.style.left=(x+iw+gap)+'px';tx.style.width=tw+'px';tx.style.top=T+'px';tx.style.height=H+'px';tx.style.alignItems='center'}
+  function chips(){els.forEach(function(e){var s=e.getAttribute('style')||'';
+    if(s.indexOf('height:32px')>-1&&s.indexOf('border-radius:10px')>-1&&(s.indexOf('#ff453a')>-1||s.indexOf('#3b321c')>-1))centerChip(e)})}
+  chips();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(chips);
   // dữ liệu mẫu: 2 waypoint đầu đã nhập để thấy khác biệt khi lướt
   var demo={Bf38:'06:40',Bf39:'000.5',Bf40:'008.1',Bf42:'06:52',Bf43:'000.9',Bf44:'007.7'};
   Object.keys(demo).forEach(function(k){var i=cv.querySelector('[name="'+k+'"]');if(i&&!i.value)i.value=demo[k]});
