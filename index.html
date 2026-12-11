@@ -228,9 +228,9 @@ body{font-family:"SF Pro Display","SF Pro Text","SF Pro",-apple-system,BlinkMacS
 #screen-B .fld.ux-f input,#screen-B .fld.ux-f textarea{color:#8ad4ff!important;-webkit-text-fill-color:#8ad4ff!important;font-weight:600!important}
 #screen-B .fld.ux-f .ddv{color:#e6edf2!important;-webkit-text-fill-color:#e6edf2!important;font-weight:600!important}
 #screen-B .fld.ux-f input.Bs14{color:#ff8a80!important;-webkit-text-fill-color:#ff8a80!important}
-/* chuẩn hoá cỡ chữ ô nhập theo chiều cao ô: cao 40px trở lên = 16px, ô nhỏ 26–28px = 14px */
+/* chuẩn hoá cỡ chữ ô nhập theo chiều cao ô: cao 40px trở lên = 16px, ô nhỏ 28px = 14px (ô 26px ở WAYPOINTS theo rule riêng cuối file) */
 #screen-B .fld.ux-f input,#screen-B .fld.ux-f textarea,#screen-B .fld.ux-f .ddv{font-size:16px!important}
-#screen-B .fld.ux-f[style*="height:26px"] input,#screen-B .fld.ux-f[style*="height:28px"] input{font-size:14px!important}
+#screen-B .fld.ux-f[style*="height:28px"] input{font-size:14px!important}
 #screen-B .fld.ux-f input::placeholder,#screen-B .fld.ux-f textarea::placeholder{color:rgba(200,214,222,.45)!important;-webkit-text-fill-color:rgba(200,214,222,.45)!important;font-weight:500}
 </style>
 </head>
@@ -2111,5 +2111,9 @@ body{font-family:"SF Pro Display","SF Pro Text","SF Pro",-apple-system,BlinkMacS
   document.addEventListener('click',function(){setTimeout(function(){flds.forEach(function(f){if(f.classList.contains('dd'))upd(f)})},0)});
 })();
 </script>
+<style>
+/* WAYPOINTS: ô nhập ATA / ACBO / AFOB hiển thị đủ chữ */
+#screen-B .fld[style*="height:26px;border-radius:5px"] input{padding:0 4px!important;font-size:13px!important;text-align:center!important}
+</style>
 </body>
 </html>
