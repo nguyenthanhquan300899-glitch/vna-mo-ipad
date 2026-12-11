@@ -2072,6 +2072,20 @@ body{font-family:"SF Pro Display","SF Pro Text","SF Pro",-apple-system,BlinkMacS
     var b=e.style.background;if(!b)return;
     e.style.background=b.replace(/rgba\((\d+),\s*(\d+),\s*(\d+),\s*[\d.]+\)/g,'rgb($1, $2, $3)').replace(/#([0-9a-fA-F]{6})[0-9a-fA-F]{2}\b/g,'#$1');
   });
+  // comment 11/12: giữ nguyên vị trí data, chỉ chặn ô data tự xuống dòng + căn lại cụm pin 100% trên status bar
+  function fixNoWrap(){els.forEach(function(e){if(!e.classList.contains('t'))return;var ti=e.querySelector('.ti');
+    if(!ti||ti.style.whiteSpace!=='pre-wrap'||ti.textContent.indexOf('\n')>-1||ti.querySelector('span:not(.Bs12)'))return;
+    ti.style.whiteSpace='pre'})}
+  function fixStatusBar(){var hd=scr.querySelector('.layer.header');if(!hd)return;var ch=hd.children;
+    var sig=ch[1],wifi=ch[2],txt=ch[3],bat=ch[4];if(!txt||!bat||!/100%/.test(txt.textContent))return;
+    var ti=txt.querySelector('.ti');if(!ti)return;ti.style.whiteSpace='nowrap';
+    var tw=Math.ceil(ti.offsetWidth),right=n(bat.style.left)-4;
+    txt.style.width=tw+'px';txt.style.left=(right-tw)+'px';txt.style.top='5px';txt.style.alignItems='center';
+    bat.style.top='6px';
+    var wl=right-tw-6-15;wifi.style.left=wl+'px';wifi.style.top='7px';
+    sig.style.left=(wl-5-17)+'px';sig.style.top='7px'}
+  fixNoWrap();fixStatusBar();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fixStatusBar);
   // comment: căn giữa icon và text trong chip Take off / Destination Alternate
   function centerChip(bg){var ic=bg.nextElementSibling,tx=ic&&ic.nextElementSibling;
     if(!ic||!tx||!ic.classList.contains('s')||!tx.classList.contains('t'))return;
