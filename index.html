@@ -1989,10 +1989,10 @@ body{font-family:"SF Pro Display","SF Pro Text","SF Pro",-apple-system,BlinkMacS
 <div id="fs-panel" role="dialog" aria-label="Font size">
   <h3>Font size</h3>
   <p class="sub">Applies to the briefing content. Header, sidebar and menu bar stay the same.</p>
-  <div class="cur"><span id="fs-name">Medium</span><span id="fs-val">14 px</span></div>
+  <div class="cur"><span id="fs-name">Medium</span><span id="fs-val">16 px</span></div>
   <div class="sl">
     <span class="a1">A</span>
-    <input id="fs-range" type="range" min="-4" max="4" step="2" value="0" aria-label="Font size">
+    <input id="fs-range" type="range" min="-2" max="6" step="2" value="2" aria-label="Font size">
     <span class="a2">A</span>
   </div>
   <div class="ticks"><span>Extra<br>Small</span><span>Small</span><span>Medium</span><span>Large</span><span>Extra<br>Large</span></div>
@@ -2129,7 +2129,7 @@ body{font-family:"SF Pro Display","SF Pro Text","SF Pro",-apple-system,BlinkMacS
 </style>
 <style>
 /* Cỡ chữ phần nội dung: giảm 1 bậc (20→18, 18→16, 16→14, 14→12; tối thiểu 12px) + chỉnh thêm trong Tools → Cỡ chữ */
-:root{--fsd:0px}
+:root{--fsd:2px}
 #screen-B .scroller .Bs0{font-size:max(10px,calc(18px + var(--fsd)))}
 #screen-B .scroller .Bs1{font-size:max(10px,calc(18px + var(--fsd)))}
 #screen-B .scroller .Bs2{font-size:max(10px,calc(18px + var(--fsd)))}
@@ -2200,18 +2200,17 @@ body{font-family:"SF Pro Display","SF Pro Text","SF Pro",-apple-system,BlinkMacS
 #fs-panel .stp:focus-visible,#fs-panel .chip:focus-visible{outline:2px solid #2EA8F5;outline-offset:2px}
 </style>
 <script>
-/* Tools → Font size: thanh trượt 5 mức Extra Small → Extra Large, bước 2px, nhớ lựa chọn trên máy */
+/* Tools → Font size: thanh trượt 5 mức Extra Small (12px) → Extra Large (20px), bước 2px; mặc định Medium 16px mỗi lần mở */
 (function(){
-  var NAMES={'-4':'Extra Small','-2':'Small','0':'Medium','2':'Large','4':'Extra Large'};
+  var NAMES={'-2':'Extra Small','0':'Small','2':'Medium','4':'Large','6':'Extra Large'},MIN=-2,MAX=6;
   var panel=document.getElementById('fs-panel'),val=document.getElementById('fs-val'),nm=document.getElementById('fs-name'),rg=document.getElementById('fs-range');
   var ticks=[].slice.call(panel.querySelectorAll('.ticks span'));
-  var d=0;try{var s=parseInt(localStorage.getItem('vna-mo-fsd'),10);if(!isNaN(s))d=Math.max(-4,Math.min(4,Math.round(s/2)*2))}catch(e){}
-  function apply(x){d=Math.max(-4,Math.min(4,Math.round(x/2)*2));document.documentElement.style.setProperty('--fsd',d+'px');
-    rg.value=d;rg.style.setProperty('--p',((d+4)/8*100)+'%');val.textContent=(14+d)+' px';nm.textContent=NAMES[String(d)];
-    ticks.forEach(function(t,i){t.classList.toggle('on',i===(d+4)/2)});
-    try{localStorage.setItem('vna-mo-fsd',d)}catch(e){}}
+  var d=2; // mỗi lần mở trang: Medium = chữ dữ liệu 16px
+  function apply(x){d=Math.max(MIN,Math.min(MAX,Math.round(x/2)*2));document.documentElement.style.setProperty('--fsd',d+'px');
+    rg.value=d;rg.style.setProperty('--p',((d-MIN)/(MAX-MIN)*100)+'%');val.textContent=(14+d)+' px';nm.textContent=NAMES[String(d)];
+    ticks.forEach(function(t,i){t.classList.toggle('on',i===(d-MIN)/2)});}
   rg.addEventListener('input',function(){apply(+rg.value)});
-  ticks.forEach(function(t,i){t.style.cursor='pointer';t.addEventListener('click',function(){apply(i*2-4)})});
+  ticks.forEach(function(t,i){t.style.cursor='pointer';t.addEventListener('click',function(){apply(MIN+i*2)})});
   [].slice.call(document.querySelectorAll('.layer.tools')).forEach(function(l){
     var h=document.createElement('div');h.className='e toolhit';h.setAttribute('role','button');h.setAttribute('aria-label','Tools');
     h.style.cssText='left:792px;top:348px;width:42px;height:56px';l.appendChild(h);
