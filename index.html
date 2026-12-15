@@ -1986,20 +1986,16 @@ body{font-family:"SF Pro Display","SF Pro Text","SF Pro",-apple-system,BlinkMacS
 </svg>
 </div></div></div>
 </template>
-<div id="fs-panel" role="dialog" aria-label="Cài đặt cỡ chữ">
-  <h3>Cỡ chữ nội dung</h3>
-  <p class="sub">Áp dụng cho phần nội dung briefing. Header, sidebar và menu giữ nguyên.</p>
-  <div class="row">
-    <button type="button" class="stp" data-step="-1" aria-label="Giảm cỡ chữ">A−</button>
-    <div class="val"><span id="fs-val">14 px</span><small>chữ dữ liệu chuẩn</small></div>
-    <button type="button" class="stp" data-step="1" aria-label="Tăng cỡ chữ">A+</button>
+<div id="fs-panel" role="dialog" aria-label="Font size">
+  <h3>Font size</h3>
+  <p class="sub">Applies to the briefing content. Header, sidebar and menu bar stay the same.</p>
+  <div class="cur"><span id="fs-name">Medium</span><span id="fs-val">14 px</span></div>
+  <div class="sl">
+    <span class="a1">A</span>
+    <input id="fs-range" type="range" min="-4" max="4" step="2" value="0" aria-label="Font size">
+    <span class="a2">A</span>
   </div>
-  <div class="chips">
-    <button type="button" class="chip" data-d="-2">Nhỏ</button>
-    <button type="button" class="chip" data-d="0">Chuẩn</button>
-    <button type="button" class="chip" data-d="2">Lớn</button>
-    <button type="button" class="chip" data-d="4">Rất lớn</button>
-  </div>
+  <div class="ticks"><span>Extra<br>Small</span><span>Small</span><span>Medium</span><span>Large</span><span>Extra<br>Large</span></div>
 </div>
 
 </div>
@@ -2134,49 +2130,49 @@ body{font-family:"SF Pro Display","SF Pro Text","SF Pro",-apple-system,BlinkMacS
 <style>
 /* Cỡ chữ phần nội dung: giảm 1 bậc (20→18, 18→16, 16→14, 14→12; tối thiểu 12px) + chỉnh thêm trong Tools → Cỡ chữ */
 :root{--fsd:0px}
-#screen-B .scroller .Bs0{font-size:calc(18px + var(--fsd))}
-#screen-B .scroller .Bs1{font-size:calc(18px + var(--fsd))}
-#screen-B .scroller .Bs2{font-size:calc(18px + var(--fsd))}
-#screen-B .scroller .Bs3{font-size:calc(18px + var(--fsd))}
-#screen-B .scroller .Bs4{font-size:calc(18px + var(--fsd))}
-#screen-B .scroller .Bs5{font-size:calc(12px + var(--fsd))}
-#screen-B .scroller .Bs6{font-size:calc(16px + var(--fsd))}
-#screen-B .scroller .Bs7{font-size:calc(18px + var(--fsd))}
-#screen-B .scroller .Bs8{font-size:calc(16px + var(--fsd))}
-#screen-B .scroller .Bs9{font-size:calc(14px + var(--fsd))}
-#screen-B .scroller .Bs10{font-size:calc(14px + var(--fsd))}
-#screen-B .scroller .Bs11{font-size:calc(14px + var(--fsd))}
-#screen-B .scroller .Bs12{font-size:calc(14px + var(--fsd))}
-#screen-B .scroller .Bs13{font-size:calc(14px + var(--fsd))}
-#screen-B .scroller .Bs14{font-size:calc(14px + var(--fsd))}
-#screen-B .scroller .Bs15{font-size:calc(18px + var(--fsd))}
-#screen-B .scroller .Bs16{font-size:calc(18px + var(--fsd))}
-#screen-B .scroller .Bs17{font-size:calc(18px + var(--fsd))}
-#screen-B .scroller .Bs18{font-size:calc(16px + var(--fsd))}
-#screen-B .scroller .Bs19{font-size:calc(14px + var(--fsd))}
-#screen-B .scroller .Bs20{font-size:calc(12px + var(--fsd))}
-#screen-B .scroller .Bs21{font-size:calc(16px + var(--fsd))}
-#screen-B .scroller .Bs22{font-size:calc(12px + var(--fsd))}
-#screen-B .scroller .Bs23{font-size:calc(18px + var(--fsd))}
-#screen-B .scroller .Bs24{font-size:calc(18px + var(--fsd))}
-#screen-B .scroller .Bs25{font-size:calc(16px + var(--fsd))}
-#screen-B .scroller .Bs26{font-size:calc(12px + var(--fsd))}
-#screen-B .scroller .Bs27{font-size:calc(16px + var(--fsd))}
-#screen-B .scroller .Bs28{font-size:calc(14px + var(--fsd))}
-#screen-B .scroller .Bs29{font-size:calc(16px + var(--fsd))}
-#screen-B .scroller .Bs30{font-size:calc(12px + var(--fsd))}
-#screen-B .scroller .Bs31{font-size:calc(12px + var(--fsd))}
-#screen-B .scroller .Bs32{font-size:calc(12px + var(--fsd))}
-#screen-B .scroller .Bs33{font-size:calc(14px + var(--fsd))}
-#screen-B .scroller .Bs34{font-size:calc(14px + var(--fsd))}
-#screen-B .scroller .Bs35{font-size:calc(14px + var(--fsd))}
-#screen-B .scroller .fld.ux-f input,#screen-B .scroller .fld.ux-f textarea,#screen-B .scroller .fld.ux-f .ddv{font-size:calc(14px + var(--fsd))!important}
-#screen-B .scroller .fld.ux-f[style*="height:28px"] input{font-size:calc(12px + var(--fsd))!important}
-#screen-B .scroller .fld[style*="height:26px;border-radius:5px"] input{font-size:calc(12px + var(--fsd))!important}
-#screen-B .scroller .ddl{font-size:calc(15px + var(--fsd))}
+#screen-B .scroller .Bs0{font-size:max(10px,calc(18px + var(--fsd)))}
+#screen-B .scroller .Bs1{font-size:max(10px,calc(18px + var(--fsd)))}
+#screen-B .scroller .Bs2{font-size:max(10px,calc(18px + var(--fsd)))}
+#screen-B .scroller .Bs3{font-size:max(10px,calc(18px + var(--fsd)))}
+#screen-B .scroller .Bs4{font-size:max(10px,calc(18px + var(--fsd)))}
+#screen-B .scroller .Bs5{font-size:max(10px,calc(12px + var(--fsd)))}
+#screen-B .scroller .Bs6{font-size:max(10px,calc(16px + var(--fsd)))}
+#screen-B .scroller .Bs7{font-size:max(10px,calc(18px + var(--fsd)))}
+#screen-B .scroller .Bs8{font-size:max(10px,calc(16px + var(--fsd)))}
+#screen-B .scroller .Bs9{font-size:max(10px,calc(14px + var(--fsd)))}
+#screen-B .scroller .Bs10{font-size:max(10px,calc(14px + var(--fsd)))}
+#screen-B .scroller .Bs11{font-size:max(10px,calc(14px + var(--fsd)))}
+#screen-B .scroller .Bs12{font-size:max(10px,calc(14px + var(--fsd)))}
+#screen-B .scroller .Bs13{font-size:max(10px,calc(14px + var(--fsd)))}
+#screen-B .scroller .Bs14{font-size:max(10px,calc(14px + var(--fsd)))}
+#screen-B .scroller .Bs15{font-size:max(10px,calc(18px + var(--fsd)))}
+#screen-B .scroller .Bs16{font-size:max(10px,calc(18px + var(--fsd)))}
+#screen-B .scroller .Bs17{font-size:max(10px,calc(18px + var(--fsd)))}
+#screen-B .scroller .Bs18{font-size:max(10px,calc(16px + var(--fsd)))}
+#screen-B .scroller .Bs19{font-size:max(10px,calc(14px + var(--fsd)))}
+#screen-B .scroller .Bs20{font-size:max(10px,calc(12px + var(--fsd)))}
+#screen-B .scroller .Bs21{font-size:max(10px,calc(16px + var(--fsd)))}
+#screen-B .scroller .Bs22{font-size:max(10px,calc(12px + var(--fsd)))}
+#screen-B .scroller .Bs23{font-size:max(10px,calc(18px + var(--fsd)))}
+#screen-B .scroller .Bs24{font-size:max(10px,calc(18px + var(--fsd)))}
+#screen-B .scroller .Bs25{font-size:max(10px,calc(16px + var(--fsd)))}
+#screen-B .scroller .Bs26{font-size:max(10px,calc(12px + var(--fsd)))}
+#screen-B .scroller .Bs27{font-size:max(10px,calc(16px + var(--fsd)))}
+#screen-B .scroller .Bs28{font-size:max(10px,calc(14px + var(--fsd)))}
+#screen-B .scroller .Bs29{font-size:max(10px,calc(16px + var(--fsd)))}
+#screen-B .scroller .Bs30{font-size:max(10px,calc(12px + var(--fsd)))}
+#screen-B .scroller .Bs31{font-size:max(10px,calc(12px + var(--fsd)))}
+#screen-B .scroller .Bs32{font-size:max(10px,calc(12px + var(--fsd)))}
+#screen-B .scroller .Bs33{font-size:max(10px,calc(14px + var(--fsd)))}
+#screen-B .scroller .Bs34{font-size:max(10px,calc(14px + var(--fsd)))}
+#screen-B .scroller .Bs35{font-size:max(10px,calc(14px + var(--fsd)))}
+#screen-B .scroller .fld.ux-f input,#screen-B .scroller .fld.ux-f textarea,#screen-B .scroller .fld.ux-f .ddv{font-size:max(10px,calc(14px + var(--fsd)))!important}
+#screen-B .scroller .fld.ux-f[style*="height:28px"] input{font-size:max(10px,calc(12px + var(--fsd)))!important}
+#screen-B .scroller .fld[style*="height:26px;border-radius:5px"] input{font-size:max(10px,calc(12px + var(--fsd)))!important}
+#screen-B .scroller .ddl{font-size:max(11px,calc(15px + var(--fsd)))}
 /* nút Tools + bảng cài đặt cỡ chữ */
 .layer.tools .toolhit{pointer-events:auto;cursor:pointer;z-index:5}
-#fs-panel{position:absolute;right:52px;top:318px;width:292px;z-index:70;display:none;padding:16px;border-radius:14px;
+#fs-panel{position:absolute;right:52px;top:318px;width:340px;z-index:70;display:none;padding:16px;border-radius:14px;
   background:#0F3047;border:1px solid #5A8CA8;color:#E6EDF2;box-shadow:0 12px 32px rgba(0,0,0,.55)}
 #fs-panel.open{display:block}
 #fs-panel h3{font-size:17px;font-weight:600;margin:0 0 2px}
@@ -2186,27 +2182,41 @@ body{font-family:"SF Pro Display","SF Pro Text","SF Pro",-apple-system,BlinkMacS
 #fs-panel .stp:disabled{opacity:.35;cursor:default}
 #fs-panel .val{flex:1;text-align:center;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
 #fs-panel .val small{display:block;font-size:12px;font-weight:500;color:#A9B7C1;margin-top:2px}
-#fs-panel .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-#fs-panel .chip{height:40px;border-radius:9px;border:1px solid #5A8CA8;background:transparent;color:#E6EDF2;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0}
+#fs-panel .cur{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+#fs-panel .cur #fs-name{font-size:20px;font-weight:600}
+#fs-panel .cur #fs-val{font-size:15px;font-weight:500;color:#A9B7C1;font-variant-numeric:tabular-nums}
+#fs-panel .sl{display:flex;align-items:center;gap:12px}
+#fs-panel .a1{font-size:13px;font-weight:600;color:#A9B7C1}#fs-panel .a2{font-size:22px;font-weight:600;color:#A9B7C1}
+#fs-range{flex:1;-webkit-appearance:none;appearance:none;height:44px;background:transparent;margin:0;cursor:pointer;touch-action:pan-y}
+#fs-range::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#2EA8F5 var(--p,50%),#14405A var(--p,50%))}
+#fs-range::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#2EA8F5 var(--p,50%),#14405A var(--p,50%))}
+#fs-range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;border:3px solid #2EA8F5;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+#fs-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #2EA8F5}
+#fs-range:focus-visible{outline:2px solid #2EA8F5;outline-offset:4px;border-radius:8px}
+#fs-panel .ticks{display:grid;grid-template-columns:repeat(5,1fr);margin:2px 22px 0 26px;font-size:11px;font-weight:600;line-height:1.2;color:#A9B7C1;text-align:center}
+#fs-panel .ticks span.on{color:#2EA8F5}
+#fs-panel .chip{height:40px;border-radius:9px;border:1px solid #5A8CA8;background:transparent;color:#E6EDF2;font-family:inherit;font-size:12px;font-weight:600;line-height:1.15;cursor:pointer;padding:0 2px}
 #fs-panel .chip.on{background:#2EA8F5;border-color:#2EA8F5;color:#fff}
 #fs-panel .stp:focus-visible,#fs-panel .chip:focus-visible{outline:2px solid #2EA8F5;outline-offset:2px}
 </style>
 <script>
-/* Tools → Cỡ chữ: chỉnh cỡ chữ phần nội dung (từ -2 đến +4 px so với mặc định), nhớ lựa chọn trên máy */
+/* Tools → Font size: thanh trượt 5 mức Extra Small → Extra Large, bước 2px, nhớ lựa chọn trên máy */
 (function(){
-  var MIN=-2,MAX=4,panel=document.getElementById('fs-panel'),val=document.getElementById('fs-val');
-  var d=0;try{var s=parseInt(localStorage.getItem('vna-mo-fsd'),10);if(!isNaN(s))d=Math.max(MIN,Math.min(MAX,s))}catch(e){}
-  function apply(x){d=Math.max(MIN,Math.min(MAX,x));document.documentElement.style.setProperty('--fsd',d+'px');
-    val.textContent=(14+d)+' px';
-    [].slice.call(panel.querySelectorAll('.chip')).forEach(function(c){c.classList.toggle('on',+c.getAttribute('data-d')===d)});
-    panel.querySelector('[data-step="-1"]').disabled=d<=MIN;panel.querySelector('[data-step="1"]').disabled=d>=MAX;
+  var NAMES={'-4':'Extra Small','-2':'Small','0':'Medium','2':'Large','4':'Extra Large'};
+  var panel=document.getElementById('fs-panel'),val=document.getElementById('fs-val'),nm=document.getElementById('fs-name'),rg=document.getElementById('fs-range');
+  var ticks=[].slice.call(panel.querySelectorAll('.ticks span'));
+  var d=0;try{var s=parseInt(localStorage.getItem('vna-mo-fsd'),10);if(!isNaN(s))d=Math.max(-4,Math.min(4,Math.round(s/2)*2))}catch(e){}
+  function apply(x){d=Math.max(-4,Math.min(4,Math.round(x/2)*2));document.documentElement.style.setProperty('--fsd',d+'px');
+    rg.value=d;rg.style.setProperty('--p',((d+4)/8*100)+'%');val.textContent=(14+d)+' px';nm.textContent=NAMES[String(d)];
+    ticks.forEach(function(t,i){t.classList.toggle('on',i===(d+4)/2)});
     try{localStorage.setItem('vna-mo-fsd',d)}catch(e){}}
+  rg.addEventListener('input',function(){apply(+rg.value)});
+  ticks.forEach(function(t,i){t.style.cursor='pointer';t.addEventListener('click',function(){apply(i*2-4)})});
   [].slice.call(document.querySelectorAll('.layer.tools')).forEach(function(l){
     var h=document.createElement('div');h.className='e toolhit';h.setAttribute('role','button');h.setAttribute('aria-label','Tools');
     h.style.cssText='left:792px;top:348px;width:42px;height:56px';l.appendChild(h);
     h.addEventListener('click',function(ev){ev.stopPropagation();panel.classList.toggle('open')});});
-  panel.addEventListener('click',function(ev){ev.stopPropagation();var t=ev.target.closest('button');if(!t)return;
-    if(t.hasAttribute('data-step'))apply(d+(+t.getAttribute('data-step')));else if(t.hasAttribute('data-d'))apply(+t.getAttribute('data-d'));});
+  panel.addEventListener('click',function(ev){ev.stopPropagation()});
   document.addEventListener('click',function(){panel.classList.remove('open')});
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape')panel.classList.remove('open')});
   apply(d);
