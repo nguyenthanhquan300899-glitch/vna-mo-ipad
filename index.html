@@ -2221,5 +2221,25 @@ body{font-family:"SF Pro Display","SF Pro Text","SF Pro",-apple-system,BlinkMacS
   apply(d);
 })();
 </script>
+<script>
+/* Nút Take off Alternate / Destination Alternate ôm sát chữ (theo cỡ chữ đang chọn), cụm nút neo mép phải như design */
+(function(){
+  var cv=document.querySelector('#screen-B .scroller .canvas');if(!cv)return;
+  var kids=[].slice.call(cv.children);
+  function find(label){var out=[];kids.forEach(function(t,i){if(t.classList.contains('t')&&t.textContent.trim()===label){
+      var ic=kids[i-1],bx=kids[i-2];if(ic&&bx&&ic.classList.contains('s'))out.push({box:bx,ic:ic,tx:t})}});return out}
+  var A=find('Take off Alternate'),B=find('Destination Alternate');
+  function px(v){return parseFloat(v)||0}
+  function place(o,right){var ti=o.tx.querySelector('.ti span')||o.tx.querySelector('.ti');var tw=Math.ceil(ti.getBoundingClientRect().width/((document.getElementById('stage').getBoundingClientRect().width/834)||1));
+    var w=34+tw+12,l=right-w;o.box.style.left=l+'px';o.box.style.width=w+'px';o.ic.style.left=(l+12)+'px';
+    o.tx.style.left=(l+34)+'px';o.tx.style.width=(tw+2)+'px';o.tx.style.overflow='visible';return l}
+  function hug(){for(var k=0;k<Math.min(A.length,B.length);k++){
+      if(B[k]._r===undefined)B[k]._r=px(B[k].box.style.left)+px(B[k].box.style.width);
+      var lb=place(B[k],B[k]._r);place(A[k],lb-10)}}
+  hug();
+  var rg=document.getElementById('fs-range');if(rg)rg.addEventListener('input',function(){requestAnimationFrame(hug)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hug);
+})();
+</script>
 </body>
 </html>
