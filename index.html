@@ -1992,10 +1992,10 @@ body{font-family:"SF Pro Display","SF Pro Text","SF Pro",-apple-system,BlinkMacS
   <div class="cur"><span id="fs-name">Medium</span><span id="fs-val">16 px</span></div>
   <div class="sl">
     <span class="a1">A</span>
-    <input id="fs-range" type="range" min="-2" max="6" step="2" value="2" aria-label="Font size">
+    <input id="fs-range" type="range" min="0" max="4" step="2" value="2" aria-label="Font size">
     <span class="a2">A</span>
   </div>
-  <div class="ticks"><span>Extra<br>Small</span><span>Small</span><span>Medium</span><span>Large</span><span>Extra<br>Large</span></div>
+  <div class="ticks"><span>Small<br>14 px</span><span>Medium<br>16 px</span><span>Large<br>18 px</span></div>
 </div>
 
 </div>
@@ -2193,16 +2193,17 @@ body{font-family:"SF Pro Display","SF Pro Text","SF Pro",-apple-system,BlinkMacS
 #fs-range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;border:3px solid #2EA8F5;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 #fs-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #2EA8F5}
 #fs-range:focus-visible{outline:2px solid #2EA8F5;outline-offset:4px;border-radius:8px}
-#fs-panel .ticks{display:grid;grid-template-columns:repeat(5,1fr);margin:2px 22px 0 26px;font-size:11px;font-weight:600;line-height:1.2;color:#A9B7C1;text-align:center}
+#fs-panel .ticks span{width:52px}
+#fs-panel .ticks{display:flex;justify-content:space-between;margin:2px 15px 0 9px;font-size:11px;font-weight:600;line-height:1.2;color:#A9B7C1;text-align:center}
 #fs-panel .ticks span.on{color:#2EA8F5}
 #fs-panel .chip{height:40px;border-radius:9px;border:1px solid #5A8CA8;background:transparent;color:#E6EDF2;font-family:inherit;font-size:12px;font-weight:600;line-height:1.15;cursor:pointer;padding:0 2px}
 #fs-panel .chip.on{background:#2EA8F5;border-color:#2EA8F5;color:#fff}
 #fs-panel .stp:focus-visible,#fs-panel .chip:focus-visible{outline:2px solid #2EA8F5;outline-offset:2px}
 </style>
 <script>
-/* Tools → Font size: thanh trượt 5 mức Extra Small (12px) → Extra Large (20px), bước 2px; mặc định Medium 16px mỗi lần mở */
+/* Tools → Font size: thanh trượt 3 mức Small 14px / Medium 16px / Large 18px; mặc định Medium 16px mỗi lần mở */
 (function(){
-  var NAMES={'-2':'Extra Small','0':'Small','2':'Medium','4':'Large','6':'Extra Large'},MIN=-2,MAX=6;
+  var NAMES={'0':'Small','2':'Medium','4':'Large'},MIN=0,MAX=4;
   var panel=document.getElementById('fs-panel'),val=document.getElementById('fs-val'),nm=document.getElementById('fs-name'),rg=document.getElementById('fs-range');
   var ticks=[].slice.call(panel.querySelectorAll('.ticks span'));
   var d=2; // mỗi lần mở trang: Medium = chữ dữ liệu 16px
