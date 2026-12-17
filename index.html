@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+<style>/* 17/12: tắt tự nhận diện số điện thoại / ngày / địa chỉ / link của Safari */
+a[x-apple-data-detectors],a[href^="tel:"],a[href^="mailto:"]{color:inherit!important;text-decoration:none!important;font:inherit!important;pointer-events:none!important;-webkit-text-fill-color:inherit!important}
+#screen-B .scroller a{color:inherit!important;text-decoration:none!important;font:inherit!important}</style>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=834, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2551,6 +2556,94 @@ DSC        39000     35000     31000     20000     10000
 <style>
 /* Opt3: giờ UTC trên thanh thông tin chuyến giữ màu vàng */
 #stage.c3 #screen-B .layer.header>.e.t[style*="left:73px;top:78.01px"] .Bs44{color:#f0c24b!important}
+</style>
+<style>
+/* 17/12: Opt3 tối hơn để tăng tương phản */
+#stage.c3 #screen-B,#stage.c3 #screen-B .scroller,#stage.c3 #screen-B .scroller .canvas>.e:first-child{background:#1c1f25!important}
+#stage.c3 #screen-B .canvas>.e.ux-blk[style]{background:#262a31!important}
+#stage.c3 #screen-B .canvas>.e.ux-card[style]{background:#22262c!important}
+#stage.c3 #screen-B .canvas>.e.k-hd{background:#3a404a!important}
+#stage.c3 #screen-B .canvas>.e.k-th{background:#1f2328!important}
+#stage.c3 #screen-B .canvas>.e[style*="border-color:#5a8ca8"],#stage.c3 #screen-B .canvas>.e.ux-inp[style],#stage.c3 #screen-B .canvas>.e.k-in{background:#181b20!important}
+#stage.c3 #screen-B .canvas>.e.ux-inp.ux-on[style]{background:#1b1f25!important}
+#stage.c3 #screen-B .canvas .e.s svg rect[fill="#1F3A4A"]{fill:#181b20}
+#stage.c3 #screen-B .canvas>.e.k-btn,#stage.c3 #screen-B .canvas>.e.k-chip,#stage.c3 #screen-B .k-hdl[style*="width:26.67px"]{background:#323842!important}
+#stage.c3 #screen-B .side .canvas>.e:first-child,#stage.c3 #screen-B .side .k-sb{background:#15181c!important}
+#stage.c3 #screen-B .side .sel{background:#323842!important}
+#stage.c3 #screen-B .layer.header>.e:first-child,#stage.c3 #screen-B .layer.menu>.e:first-child{background:#15181c!important}
+#stage.c3 #screen-B .layer.header>.e[style*="#2a2418"]{background:#23272e!important}
+#stage.c3 #screen-B .layer.menu>.e[style*="#2a2418"]{background:#323842!important}
+#stage.c3 #screen-B .layer.tools>.e:first-child{background:#323842!important}
+#stage.c3 #secbar{background:#121418!important}
+#stage.c3 #screen-B .ddl{background:#181b20!important}
+</style>
+<script>
+/* 17/12: xoay ngang iPad Gen 10 (1180×820) – cả 3 Opt. Khung giãn theo chiều ngang; chữ, icon, nút giữ nguyên cỡ */
+(function(){
+  var st=document.getElementById('stage'),scr=document.getElementById('screen-B');if(!st||!scr)return;
+  var BASE=834,CW=770;
+  function n(v){return parseFloat(v)||0}
+  function svgW(e){var s=e.querySelector&&e.querySelector('svg');return s?n(s.getAttribute('width')):0}
+  function save(e){if(e.dataset.ox===undefined){e.dataset.ox=e.style.left||'';e.dataset.ow=e.style.width||''}}
+  function restore(e){if(e.dataset.ox!==undefined){e.style.left=e.dataset.ox;e.style.width=e.dataset.ow}}
+  function W(e){return e.dataset.ow!==''&&e.dataset.ow!==undefined?n(e.dataset.ow):(svgW(e)||0)}
+  function tagc(){var hd=scr.querySelector('.layer.header'),mn=scr.querySelector('.layer.menu');
+    if(hd)[].forEach.call(hd.children,function(e){if((e.getAttribute('style')||'').indexOf('#2a2418')>-1)e.classList.add('k-strip')});
+    if(mn)[].forEach.call(mn.children,function(e){if((e.getAttribute('style')||'').indexOf('#2a2418')>-1)e.classList.add('k-mtab')})}
+  tagc();
+  function layout(){
+    var land=window.innerWidth>window.innerHeight&&window.innerWidth>=1000;
+    var Wd=land?Math.min(window.innerWidth,1366):BASE;
+    st.style.width=land?Wd+'px':'';st.classList.toggle('land',land);
+    var R=Wd/BASE;
+    /* header + thanh thông tin chuyến */
+    var hd=scr.querySelector('.layer.header');
+    if(hd){var last=0,inStrip=false;[].forEach.call(hd.children,function(e){save(e);restore(e);if(!land)return;
+      var l=n(e.dataset.ox),w=W(e),t=n(e.style.top);
+      if(w>=BASE-2){e.style.width=Wd+'px';return}
+      if(t>=66&&t<70&&w>=BASE-2){return}
+      var d;
+      if(t>=66){ if(!inStrip){inStrip=true;last=0} if(e.classList.contains('s')){d=(l+w/2)*(R-1)*0.8;last=d}else{d=last} }
+      else if(e.classList.contains('s')){d=(l+w/2)*(R-1);last=d}
+      else if(e.classList.contains('badge')){d=last}
+      else{var c=l+w/2;d=(e.previousElementSibling&&(e.previousElementSibling.classList.contains('badge')||(e.previousElementSibling.previousElementSibling&&e.previousElementSibling.previousElementSibling.classList.contains('badge'))))?last:c*(R-1)}
+      e.style.left=(l+d)+'px'})}
+    /* menu dưới: 6 tab chia đều */
+    var mn=scr.querySelector('.layer.menu');
+    if(mn){[].forEach.call(mn.children,function(e){save(e);restore(e);if(!land)return;var l=n(e.dataset.ox),w=W(e);
+      if(w>=BASE-2){e.style.width=Wd+'px';return}
+      var tab=Math.floor((l+Math.max(w,1)/2)/139);var c0=tab*139+69.5,d=c0*(R-1);
+      if(Math.abs(w-139)<1){e.style.left=(tab*139*R)+'px';e.style.width=(139*R)+'px';return}
+      e.style.left=(l+d)+'px'})}
+    /* nút Tools */
+    var tl=scr.querySelector('.layer.tools');
+    if(tl){[].forEach.call(tl.children,function(e){save(e);restore(e);if(land)e.style.left=(n(e.dataset.ox)+Wd-BASE)+'px'})}
+    /* nội dung: giãn vị trí + bề rộng theo chiều ngang, phần tử nhỏ giữ cỡ */
+    var cv=scr.querySelector('.scroller .canvas');if(!cv)return;var r=(Wd-64)/CW,rr=(Wd-64-8)/762;function L(x){return x<=4?x:4+(x-4)*rr}
+    var kids=[].slice.call(cv.children);
+    kids.forEach(function(e){save(e);restore(e)});
+    if(land){
+      var chipR=null;
+      kids.forEach(function(e,i){var l=n(e.dataset.ox),w=W(e);
+        if(i===0){e.style.width=(Wd-64)+'px';return}
+        if(/rgb\(59, 50, 28\)/.test(getComputedStyle(e).backgroundImage)){var d=L(l+w)-(l+w);e.style.left=(l+d)+'px';chipR=d;e.dataset.r=(l+w+d);
+          var a=e.nextElementSibling,b=a&&a.nextElementSibling;[a,b].forEach(function(x){if(x){save(x);x.style.left=(n(x.dataset.ox)+d)+'px';x.dataset.lock=1}});return}
+        if(e.dataset.lock)return;
+        if(w>60){var a1=L(l),b1=L(l+w);e.style.left=a1+'px';e.style.width=(b1-a1)+'px'}
+        else{var c=l+w/2;e.style.left=(L(c)-w/2)+'px'}});
+      kids.forEach(function(e){delete e.dataset.lock});
+    }else{kids.forEach(function(e){if(/rgb\(59, 50, 28\)/.test(getComputedStyle(e).backgroundImage))e.dataset.r=n(e.dataset.ox)+n(e.dataset.ow)})}
+  }
+  function go(){setTimeout(layout,60)}
+  window.addEventListener('resize',go);window.addEventListener('orientationchange',go);
+  if(document.readyState==='complete')setTimeout(layout,800);else window.addEventListener('load',function(){setTimeout(layout,800)});
+})();
+</script>
+<style>
+/* giữ màu khi xoay ngang (style bị viết lại) */
+#stage.c2 #screen-B .layer.menu>.e.k-mtab{background:linear-gradient(#5d646c,#4c535b)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+#stage.c3 #screen-B .layer.menu>.e.k-mtab{background:#323842!important}
+#stage.c3 #screen-B .layer.header>.e.k-strip{background:#23272e!important}
 </style>
 </body>
 </html>
