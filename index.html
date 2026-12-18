@@ -3102,5 +3102,44 @@ window.addEventListener('load',function(){setTimeout(tag,500);setTimeout(tag,170
 <style>#stage.lt.lt.lt #screen-B .canvas .k-chipt span{color:#fff!important}#stage.lt.lt.lt #screen-B .canvas .k-chipt svg rect[fill]{fill:#fff!important}</style>
 <style>/* 18/12: nền sidebar Light – bắt theo vị trí, không phụ thuộc class gắn lúc tải */
 #stage.lt.c2.c2.c2.c2.c2 #screen-B .side .canvas>.e:first-child,#stage.lt.c1.c1.c1.c1.c1 #screen-B .side .canvas>.e:first-child{background:#ffffff!important;border-color:#e1e4e8!important;box-shadow:none!important}</style>
+<style>
+/* 18/12: ô Note ở Navlog đã nhập -> fill màu nhạt + viền màu nhấn để lướt dễ thấy */
+#stage #screen-B .fld.nt-on{background:rgba(60,182,214,.16)!important;box-shadow:inset 0 0 0 1.5px rgba(60,182,214,.75)!important}
+#stage.c1 #screen-B .fld.nt-on{background:rgba(138,212,255,.14)!important;box-shadow:inset 0 0 0 1.5px rgba(138,212,255,.7)!important}
+#stage.c2.c2y #screen-B .fld.nt-on{background:rgba(227,173,62,.15)!important;box-shadow:inset 0 0 0 1.5px rgba(227,173,62,.75)!important}
+#stage.lt.c1 #screen-B .fld.nt-on{background:#e2f1f5!important;box-shadow:inset 0 0 0 1.5px #1f7d96!important}
+#stage.lt.c2 #screen-B .fld.nt-on{background:#e3f0f3!important;box-shadow:inset 0 0 0 1.5px #1b7f99!important}
+#stage.lt.c2.c2y #screen-B .fld.nt-on{background:#faf0d9!important;box-shadow:inset 0 0 0 1.5px #c08a16!important}
+</style>
+<script>
+(function(){function up(i){var f=i.closest('.fld');if(f){f.classList.add('nt-x');f.classList.toggle('nt-on',!!(i.value&&i.value.trim()))}}
+ function all(){[].forEach.call(document.querySelectorAll('#screen-B input,#screen-B textarea'),function(i){if((i.placeholder||'').trim()==='Note')up(i)})}
+ document.addEventListener('input',function(e){var t=e.target;if(t&&(t.placeholder||'').trim()==='Note')up(t)},true);
+ document.addEventListener('click',function(){setTimeout(all,400)},true);
+ window.addEventListener('load',function(){setTimeout(all,800)})})();
+</script>
+<style>
+/* 18/12: mọi ô Note ở Navlog luôn có nền fill nhẹ để lướt dễ thấy chỗ nhập (đã nhập thì đậm hơn) */
+#stage #screen-B .fld.nt-x:not(.nt-on){background:rgba(60,182,214,.08)!important;box-shadow:inset 0 0 0 1px rgba(60,182,214,.35)!important}
+#stage.c1 #screen-B .fld.nt-x:not(.nt-on){background:rgba(138,212,255,.08)!important;box-shadow:inset 0 0 0 1px rgba(138,212,255,.32)!important}
+#stage.c2.c2y #screen-B .fld.nt-x:not(.nt-on){background:rgba(227,173,62,.08)!important;box-shadow:inset 0 0 0 1px rgba(227,173,62,.35)!important}
+#stage.lt.c1 #screen-B .fld.nt-x:not(.nt-on){background:#eef6f8!important;box-shadow:inset 0 0 0 1px #a9cfd9!important}
+#stage.lt.c2 #screen-B .fld.nt-x:not(.nt-on){background:#eef4f6!important;box-shadow:inset 0 0 0 1px #b3cfd7!important}
+#stage.lt.c2.c2y #screen-B .fld.nt-x:not(.nt-on){background:#fcf6e9!important;box-shadow:inset 0 0 0 1px #e3c98f!important}
+</style>
+<style>
+/* 18/12: ô Note ở Navlog luôn viền sáng 2px giống trạng thái focus để lướt dễ thấy chỗ nhập; đang gõ thì thêm quầng sáng */
+#stage #screen-B .fld.nt-x:is(.nt-on,:not(.nt-on)){box-shadow:0 0 0 2px #2ea8f5!important}
+#stage.c1 #screen-B .fld.nt-x:is(.nt-on,:not(.nt-on)){box-shadow:0 0 0 2px #2ea8f5!important}
+#stage.c2.c2y #screen-B .fld.nt-x:is(.nt-on,:not(.nt-on)){box-shadow:0 0 0 2px #e3ad3e!important}
+#stage.lt.c1 #screen-B .fld.nt-x:is(.nt-on,:not(.nt-on)){box-shadow:0 0 0 2px #1f7d96!important}
+#stage.lt.c2 #screen-B .fld.nt-x:is(.nt-on,:not(.nt-on)){box-shadow:0 0 0 2px #1b7f99!important}
+#stage.lt.c2.c2y #screen-B .fld.nt-x:is(.nt-on,:not(.nt-on)){box-shadow:0 0 0 2px #c08a16!important}
+#stage #screen-B .fld.nt-x:is(.nt-on,:not(.nt-on)):focus-within{box-shadow:0 0 0 2px #2ea8f5,0 0 0 5px rgba(46,168,245,.3)!important}
+#stage.c2.c2y #screen-B .fld.nt-x:is(.nt-on,:not(.nt-on)):focus-within{box-shadow:0 0 0 2px #e3ad3e,0 0 0 5px rgba(227,173,62,.3)!important}
+#stage.lt.c1 #screen-B .fld.nt-x:is(.nt-on,:not(.nt-on)):focus-within{box-shadow:0 0 0 2px #1f7d96,0 0 0 5px rgba(31,125,150,.22)!important}
+#stage.lt.c2 #screen-B .fld.nt-x:is(.nt-on,:not(.nt-on)):focus-within{box-shadow:0 0 0 2px #1b7f99,0 0 0 5px rgba(27,127,153,.22)!important}
+#stage.lt.c2.c2y #screen-B .fld.nt-x:is(.nt-on,:not(.nt-on)):focus-within{box-shadow:0 0 0 2px #c08a16,0 0 0 5px rgba(192,138,22,.22)!important}
+</style>
 </body>
 </html>
